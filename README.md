@@ -1,6 +1,6 @@
-# Elysiae TUI
+# Kusava
 
-Lightweight version of [Elysiae](https://github.com/elysiae-project/elysiae), a Linux game launcher for Chinese anime games. Terminal UI by default, headless CLI when you pass a subcommand.
+Kusava is a lightweight Linux game launcher for Chinese anime games, built on [Elysiae](https://github.com/elysiae-project/elysiae). Terminal UI by default, headless CLI when you pass a subcommand.
 
 Supports:
 
@@ -15,14 +15,14 @@ Supports:
 - Resume interrupted downloads
 - Pre-download version patches before release
 - Manage multiple voice-over language packs per game
-- Auto-install Phlogiston, Elysiae's Proton-compatible runtime
+- Auto-install Phlogiston, the Elysiae project's Proton-compatible runtime
 
 ## Usage
 
 ### TUI mode
 
 ```sh
-elysiae-tui
+kusava
 ```
 
 Tab between games, trigger downloads/updates, watch progress, launch. Background images render in-terminal via Unicode quadrant blocks. Settings view manages VO languages and uninstalls.
@@ -30,14 +30,14 @@ Tab between games, trigger downloads/updates, watch progress, launch. Background
 ### CLI mode
 
 ```sh
-elysiae-tui download hk4e --path ~/Games/genshin
-elysiae-tui update hkrpg
-elysiae-tui launch hk4e
-elysiae-tui verify nap
-elysiae-tui resume hk4e
-elysiae-tui preinstall hkrpg
-elysiae-tui apply-preinstall hkrpg
-elysiae-tui check-update hk4e
+kusava download hk4e --path ~/Games/genshin
+kusava update hkrpg
+kusava launch hk4e
+kusava verify nap
+kusava resume hk4e
+kusava preinstall hkrpg
+kusava apply-preinstall hkrpg
+kusava check-update hk4e
 ```
 
 `--lang` accepts: `en-us`, `ja-jp`, `zh-cn`, `zh-tw`, `ko-kr`. Multiple VO packs supported.
@@ -50,11 +50,11 @@ Requires Rust 1.92.0+.
 cargo build --release
 ```
 
-The release profile strips symbols and enables LTO. Output binary lands in `target/release/elysiae-tui`.
+The release profile strips symbols and enables LTO. Output binary lands in `target/release/kusava`.
 
 ## Configuration
 
-Lives at `~/.config/elysiae-tui/config.json`. Created on first run.
+Lives at `~/.config/elysiae-tui/config.json` for compatibility with existing installations. Created on first run.
 
 ```json
 {
@@ -73,7 +73,7 @@ Lives at `~/.config/elysiae-tui/config.json`. Created on first run.
 }
 ```
 
-Data goes to `~/.local/share/elysiae-tui/` (logs, state, components, game installs). Cached backgrounds and quadrant data go to `~/.cache/elysiae-tui/`.
+Data remains in `~/.local/share/elysiae-tui/` (logs, state, components, game installs) to preserve existing installations. Cached backgrounds and quadrant data remain in `~/.cache/elysiae-tui/`.
 
 Corrupt configs get renamed to `config.json.corrupted-{timestamp}` and replaced with defaults.
 

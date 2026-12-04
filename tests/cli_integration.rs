@@ -2,8 +2,8 @@
 
 #[test]
 fn no_args_yields_tui_mode() {
-    // Simulating: elysiae-tui (no subcommand)
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_elysiae-tui"))
+    // Simulating: kusava (no subcommand)
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_kusava"))
         .arg("--help")
         .output()
         .expect("failed to run binary");
@@ -21,7 +21,7 @@ fn no_args_yields_tui_mode() {
 
 #[test]
 fn download_requires_path() {
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_elysiae-tui"))
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_kusava"))
         .args(["download", "hk4e"])
         .output()
         .expect("failed to run binary");
@@ -34,7 +34,7 @@ fn download_requires_path() {
 
 #[test]
 fn invalid_game_id_rejected() {
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_elysiae-tui"))
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_kusava"))
         .args(["download", "invalid_game", "--path", "/tmp"])
         .output()
         .expect("failed to run binary");
@@ -46,7 +46,7 @@ fn invalid_game_id_rejected() {
 fn check_update_accepts_valid_game() {
     // Verifies that "check-update hk4e" parses without a clap error.
     // May succeed (if config has a path) or fail at runtime — both are valid.
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_elysiae-tui"))
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_kusava"))
         .args(["check-update", "hk4e"])
         .output()
         .expect("failed to run binary");
@@ -59,7 +59,7 @@ fn check_update_accepts_valid_game() {
 
 #[test]
 fn version_flag_works() {
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_elysiae-tui"))
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_kusava"))
         .arg("--version")
         .output()
         .expect("failed to run binary");

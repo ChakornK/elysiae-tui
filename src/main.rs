@@ -31,7 +31,7 @@ fn init_logging() {
     let file_appender = match tracing_appender::rolling::Builder::new()
         .max_log_files(3)
         .rotation(tracing_appender::rolling::Rotation::NEVER)
-        .filename_prefix("elysiae-tui")
+        .filename_prefix("kusava")
         .filename_suffix("log")
         .build(&data_dir)
     {

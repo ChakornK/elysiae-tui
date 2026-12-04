@@ -9,9 +9,9 @@ use crate::game::GameId;
 use crate::launcher::Launcher;
 use crate::operations::Operations;
 
-/// Elysiae game manager CLI.
+/// Kusava game manager CLI.
 #[derive(Parser)]
-#[command(name = "elysiae", version, about)]
+#[command(name = "kusava", version, about)]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Option<Commands>,
