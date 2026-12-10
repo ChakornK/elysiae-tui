@@ -54,7 +54,7 @@ The release profile strips symbols and enables LTO. Output binary lands in `targ
 
 ## Configuration
 
-Lives at `~/.config/elysiae-tui/config.json` for compatibility with existing installations. Created on first run.
+Lives at `~/.config/kusava/config.json`. Created on first run.
 
 ```json
 {
@@ -64,7 +64,7 @@ Lives at `~/.config/elysiae-tui/config.json` for compatibility with existing ins
   "games": {
     "hk4e": {
       "vo_langs": ["en-us", "ja-jp"],
-      "install_path": "/home/user/.local/share/elysiae-tui/games/hk4e"
+      "install_path": "/home/user/.local/share/kusava/games/hk4e"
     }
   },
   "installed_components": {
@@ -73,7 +73,7 @@ Lives at `~/.config/elysiae-tui/config.json` for compatibility with existing ins
 }
 ```
 
-Data remains in `~/.local/share/elysiae-tui/` (logs, state, components, game installs) to preserve existing installations. Cached backgrounds and quadrant data remain in `~/.cache/elysiae-tui/`.
+Data lives in `~/.local/share/kusava/` (logs, state, components, game installs). Cached backgrounds and quadrant data live in `~/.cache/kusava/`.
 
 Corrupt configs get renamed to `config.json.corrupted-{timestamp}` and replaced with defaults.
 
