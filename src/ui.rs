@@ -438,10 +438,10 @@ fn draw_game_tabs(frame: &mut Frame, app: &App, area: Rect) {
     render_container(frame, area);
     let inner = shrink(area, 2, 1);
 
-    // Build single line: "elysiae | [1] bh3 | [2] hk4e | ..."
+    // Build single line: "Kusava | [1] bh3 | [2] hk4e | ..."
     let mut spans: Vec<Span> = Vec::new();
     spans.push(Span::styled(
-        "elysiae",
+        "Kusava",
         Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
     ));
     spans.push(Span::styled("  ", Style::default()));

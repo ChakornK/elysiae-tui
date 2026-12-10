@@ -6,26 +6,29 @@ use serde::{Deserialize, Serialize};
 
 use crate::game::GameId;
 
+/// Directory name for the application's config, data and cache folders.
+const APP_DIR_NAME: &str = "kusava";
+
 /// Expands a home-relative subpath using the actual HOME directory.
-/// Falls back to /tmp/elysiae-tui if HOME is unset.
+/// Falls back to /tmp/kusava if HOME is unset.
 fn fallback_home_join(subpath: &str) -> PathBuf {
     dirs::home_dir()
-        .unwrap_or_else(|| PathBuf::from("/tmp/elysiae-tui"))
+        .unwrap_or_else(|| PathBuf::from("/tmp/kusava"))
         .join(subpath)
 }
 
-/// Returns the application data directory (`{XDG_DATA_HOME}/elysiae-tui`).
+/// Returns the application data directory (`{XDG_DATA_HOME}/kusava`).
 pub fn app_data_dir() -> PathBuf {
     dirs::data_dir()
         .unwrap_or_else(|| fallback_home_join(".local/share"))
-        .join("elysiae-tui")
+        .join(APP_DIR_NAME)
 }
 
-/// Returns the application cache directory (`{XDG_CACHE_HOME}/elysiae-tui`).
+/// Returns the application cache directory (`{XDG_CACHE_HOME}/kusava`).
 pub fn app_cache_dir() -> PathBuf {
     dirs::cache_dir()
         .unwrap_or_else(|| fallback_home_join(".cache"))
-        .join("elysiae-tui")
+        .join(APP_DIR_NAME)
 }
 
 pub const VALID_LANGS: &[&str] = &["en-us", "ja-jp", "zh-cn", "zh-tw", "ko-kr"];
@@ -113,7 +116,6 @@ pub struct ComponentVersions {
 }
 
 const CURRENT_VERSION: u32 = 1;
-const CONFIG_DIR_NAME: &str = "elysiae-tui";
 const CONFIG_FILE_NAME: &str = "config.json";
 
 impl Config {
@@ -146,7 +148,7 @@ impl Config {
     pub fn path() -> PathBuf {
         dirs::config_dir()
             .unwrap_or_else(|| fallback_home_join(".config"))
-            .join(CONFIG_DIR_NAME)
+            .join(APP_DIR_NAME)
             .join(CONFIG_FILE_NAME)
     }
 
